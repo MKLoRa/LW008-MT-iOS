@@ -67,6 +67,10 @@
             [self operationFailedMsg:dic[@"msg"] completeBlock:failedBlock];
             return ;
         }
+        if (![self readFirmware]) {
+            [self operationFailedMsg:@"Read Firmware Error" completeBlock:failedBlock];
+            return;
+        }
         if (![self configDate]) {
             [self operationFailedMsg:@"Config Date Error" completeBlock:failedBlock];
             return;
@@ -123,6 +127,23 @@
     long long recordTime = [[NSDate date] timeIntervalSince1970];
     [MKMTInterface mt_configDeviceTime:recordTime sucBlock:^{
         success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readFirmware {
+    __block BOOL success = NO;
+    [MKMTInterface mt_readFirmwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        NSString *firmware = returnData[@"result"][@"firmware"];
+        firmware = [firmware stringByReplacingOccurrencesOfString:@"." withString:@""];
+        firmware = [firmware stringByReplacingOccurrencesOfString:@"V" withString:@""];
+        firmware = [firmware stringByReplacingOccurrencesOfString:@"v" withString:@""];
+        self.isV109 = ([firmware integerValue] >= 109);
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

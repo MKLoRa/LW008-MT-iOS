@@ -24,6 +24,109 @@ static NSInteger const maxDataLen = 100;
 
 @implementation MKMTInterface (MKMTConfig)
 
+#pragma mark ********************Battery**********************
+
++ (void)mt_configLowPowerLoRaVoltageThreshold:(NSInteger)threshold
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    if (threshold < 44 || threshold > 64) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
+    NSString *commandString = [@"ed010101" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerLoRaVoltageThresholdOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configLowPowerLoRaMinSampleInterval:(NSInteger)interval
+                                      sucBlock:(void (^)(void))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 1 || interval > 1440) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [@"ed010202" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerLoRaMinSampleIntervalOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configLowPowerLoRaSampleTimes:(NSInteger)times
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock {
+    if (times < 1 || times > 100) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
+    NSString *commandString = [@"ed010301" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerLoRaSampleTimesOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configLowPowerGPSVoltageThreshold:(NSInteger)threshold
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock {
+    if (threshold < 44 || threshold > 64) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:threshold byteLen:1];
+    NSString *commandString = [@"ed010401" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerGPSVoltageThresholdOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configLowPowerGPSMinSampleInterval:(NSInteger)interval
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    if (interval < 1 || interval > 1440) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:interval byteLen:2];
+    NSString *commandString = [@"ed010502" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerGPSMinSampleIntervalOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configLowPowerGPSSampleTimes:(NSInteger)times
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    if (times < 1 || times > 100) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *value = [MKBLEBaseSDKAdopter fetchHexValue:times byteLen:1];
+    NSString *commandString = [@"ed010601" stringByAppendingString:value];
+    [self configDataWithTaskID:mk_mt_taskConfigLowPowerGPSSampleTimesOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_batteryNewResetWithSucBlock:(void (^)(void))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = @"ed010700";
+    [self configDataWithTaskID:mk_mt_taskBatteryNewResetOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
+#pragma mark ****************************************System************************************************
+
 + (void)mt_powerOffWithSucBlock:(void (^)(void))sucBlock
                     failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = @"ed011000";
@@ -162,6 +265,16 @@ static NSInteger const maxDataLen = 100;
                         failedBlock:(void (^)(NSError *error))failedBlock {
     NSString *commandString = @"ed012600";
     [self configDataWithTaskID:mk_mt_taskBatteryResetOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)mt_configAxisSwitchStatus:(BOOL)isOn
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ed01290101" : @"ed01290100");
+    [self configDataWithTaskID:mk_mt_taskConfigAxisSwitchStatusOperation
                           data:commandString
                       sucBlock:sucBlock
                    failedBlock:failedBlock];

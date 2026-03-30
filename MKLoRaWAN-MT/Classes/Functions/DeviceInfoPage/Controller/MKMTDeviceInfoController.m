@@ -28,6 +28,8 @@
 #import "MKMTUpdateController.h"
 #import "MKMTSelftestController.h"
 #import "MKMTDebuggerController.h"
+#import "MKMTBatteryConsumptionController.h"
+#import "MKMTSelftestNewController.h"
 
 @interface MKMTDeviceInfoController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -44,6 +46,8 @@ MKMTTextButtonCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section3List;
 
 @property (nonatomic, strong)NSMutableArray *section4List;
+
+@property (nonatomic, strong)NSMutableArray *section5List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -85,7 +89,7 @@ MKMTTextButtonCellDelegate>
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
-    if (section == 0 || section == 3 || section == 4) {
+    if (section == 0 || section == 3 || section == 4 || section == 5) {
         return 10.f;
     }
     return 0.f;
@@ -99,6 +103,12 @@ MKMTTextButtonCellDelegate>
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 4 && indexPath.row == 0) {
+        //Battery Consumption Information
+        MKMTBatteryConsumptionController *vc = [[MKMTBatteryConsumptionController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
+    if (indexPath.section == 5 && indexPath.row == 0) {
         //Debugger Mode
         MKMTDebuggerController *vc = [[MKMTDebuggerController alloc] init];
         vc.macAddress = self.dataModel.macAddress;
@@ -109,7 +119,7 @@ MKMTTextButtonCellDelegate>
 
 #pragma mark - UITableViewDataSource
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 5;
+    return 6;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -126,8 +136,12 @@ MKMTTextButtonCellDelegate>
         return self.section3List.count;
     }
     if (section == 4) {
-        return self.section4List.count;
+        return ([MKMTConnectModel shared].isV109 ? self.section4List.count : 0);
     }
+    if (section == 5) {
+        return self.section5List.count;
+    }
+    
     return 0;
 }
 
@@ -153,8 +167,13 @@ MKMTTextButtonCellDelegate>
         cell.dataModel =  self.section3List[indexPath.row];
         return cell;
     }
+    if (indexPath.section == 4) {
+        MKNormalTextCell *cell = [MKNormalTextCell initCellWithTableView:tableView];
+        cell.dataModel =  self.section4List[indexPath.row];
+        return cell;
+    }
     MKNormalTextCell *cell = [MKNormalTextCell initCellWithTableView:tableView];
-    cell.dataModel =  self.section4List[indexPath.row];
+    cell.dataModel =  self.section5List[indexPath.row];
     return cell;
 }
 
@@ -177,6 +196,11 @@ MKMTTextButtonCellDelegate>
 
 #pragma mark - event method
 - (void)pushSelftestInterface {
+    if ([MKMTConnectModel shared].isV109) {
+        MKMTSelftestNewController *vc = [[MKMTSelftestNewController alloc] init];
+        [self.navigationController pushViewController:vc animated:YES];
+        return;
+    }
     MKMTSelftestController *vc = [[MKMTSelftestController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
@@ -233,8 +257,9 @@ MKMTTextButtonCellDelegate>
     [self loadSection2Datas];
     [self loadSection3Datas];
     [self loadSection4Datas];
+    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 5; i ++) {
+    for (NSInteger i = 0; i < 6; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -279,8 +304,15 @@ MKMTTextButtonCellDelegate>
 - (void)loadSection4Datas {
     MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
     cellModel.showRightIcon = YES;
-    cellModel.leftMsg = @"Debugger Mode";
+    cellModel.leftMsg = @"Battery Consumption Information";
     [self.section4List addObject:cellModel];
+}
+
+- (void)loadSection5Datas {
+    MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+    cellModel.showRightIcon = YES;
+    cellModel.leftMsg = @"Debugger Mode";
+    [self.section5List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -342,6 +374,13 @@ MKMTTextButtonCellDelegate>
         _section4List = [NSMutableArray array];
     }
     return _section4List;
+}
+
+- (NSMutableArray *)section5List {
+    if (!_section5List) {
+        _section5List = [NSMutableArray array];
+    }
+    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

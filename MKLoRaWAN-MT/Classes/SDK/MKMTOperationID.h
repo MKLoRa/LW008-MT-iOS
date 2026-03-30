@@ -10,6 +10,17 @@ typedef NS_ENUM(NSInteger, mk_mt_taskOperationID) {
     mk_mt_taskReadManufacturerOperation,       //读取厂商信息
     mk_mt_taskReadDeviceTypeOperation,         //读取产品类型
     
+#pragma mark - Battery
+    mk_mt_taskReadLowPowerLoRaVoltageThresholdOperation,   //读取LORA低电判定条件-电压值
+    mk_mt_taskReadLowPowerLoRaMinSampleIntervalOperation,  //读取LORA低电判定条件-最小采样间隔
+    mk_mt_taskReadLowPowerLoRaSampleTimesOperation,        //读取LORA低电判定条件-连续采样次数
+    mk_mt_taskReadLowPowerGPSVoltageThresholdOperation,   //读取GPS低电判定条件-电压值
+    mk_mt_taskReadLowPowerGPSMinSampleIntervalOperation,  //读取GPS低电判定条件-最小采样间隔
+    mk_mt_taskReadLowPowerGPSSampleTimesOperation,        //读取GPS低电判定条件-连续采样次数
+    mk_mt_taskReadNewBatteryInformationOperation,         //读取当前周期电池电量消耗
+    mk_mt_taskReadNewLastCycleBatteryInformationOperation,  //读取上一周期电池电量消耗
+    mk_mt_taskReadNewAllCycleBatteryInformationOperation,   //读取所有周期电池电量消耗
+    
 #pragma mark - 系统参数读取
     mk_mt_taskReadTimeZoneOperation,            //读取时区
     mk_mt_taskReadWorkModeOperation,            //读取工作模式
@@ -24,6 +35,7 @@ typedef NS_ENUM(NSInteger, mk_mt_taskOperationID) {
     mk_mt_taskReadPCBAStatusOperation,              //读取产测状态
     mk_mt_taskReadSelftestStatusOperation,          //读取自检故障原因
     mk_mt_taskReadBatteryInformationOperation,      //读取电池电量消耗
+    mk_mt_taskReadAxisSwitchStatusOperation,        //读取三轴功能开关
     
 #pragma mark - 蓝牙参数读取
     mk_mt_taskReadConnectationNeedPasswordOperation,    //读取连接是否需要密码
@@ -104,6 +116,16 @@ typedef NS_ENUM(NSInteger, mk_mt_taskOperationID) {
     mk_mt_taskReadBXPButtonAlarmFilterStatusOperation,      //读取BXP-Button报警过滤开关
     mk_mt_taskReadBluetoothFixMechanismOperation,           //读取蓝牙定位机制选择
     
+#pragma mark - Battery
+    
+    mk_mt_taskConfigLowPowerLoRaVoltageThresholdOperation,          //配置LoRa低电判断条件:低电电压值
+    mk_mt_taskConfigLowPowerLoRaMinSampleIntervalOperation,         //配置LoRa低电判断条件:最小采样间隔
+    mk_mt_taskConfigLowPowerLoRaSampleTimesOperation,               //配置LoRa低电判断条件:连续采样次数
+    mk_mt_taskConfigLowPowerGPSVoltageThresholdOperation,          //配置GPS低电判断条件:低电电压值
+    mk_mt_taskConfigLowPowerGPSMinSampleIntervalOperation,         //配置GPS低电判断条件:最小采样间隔
+    mk_mt_taskConfigLowPowerGPSSampleTimesOperation,               //配置GPS低电判断条件:连续采样次数
+    mk_mt_taskBatteryNewResetOperation,                               //清除电池电量数据
+    
 #pragma mark - 设备控制参数配置
     mk_mt_taskPowerOffOperation,                        //关机
     mk_mt_taskRestartDeviceOperation,                   //配置设备重新入网
@@ -118,6 +140,7 @@ typedef NS_ENUM(NSInteger, mk_mt_taskOperationID) {
     mk_mt_taskConfigLowPowerPayloadStatusOperation,     //配置低电触发心跳开关状态
     mk_mt_taskConfigLowPowerPromptOperation,            //配置低电百分比
     mk_mt_taskBatteryResetOperation,                    //清除电池电量数据
+    mk_mt_taskConfigAxisSwitchStatusOperation,          //配置三轴功能开关
     
 #pragma mark - 蓝牙参数配置
     mk_mt_taskConfigNeedPasswordOperation,              //配置是否需要连接密码

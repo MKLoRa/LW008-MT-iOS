@@ -10,6 +10,8 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKMTConnectModel.h"
+
 #import "MKMTInterface.h"
 #import "MKMTInterface+MKMTConfig.h"
 
@@ -29,6 +31,12 @@
             [self operationFailedBlockWithMsg:@"Read Interval Error" block:failedBlock];
             return;
         }
+        if ([MKMTConnectModel shared].isV109) {
+            if (![self readAxisStatus]) {
+                [self operationFailedBlockWithMsg:@"Read Axis Status Error" block:failedBlock];
+                return;
+            }
+        }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
                 sucBlock();
@@ -46,6 +54,12 @@
         if (![self configInterval]) {
             [self operationFailedBlockWithMsg:@"Config Interval Error" block:failedBlock];
             return;
+        }
+        if ([MKMTConnectModel shared].isV109) {
+            if (![self configAxisStatus]) {
+                [self operationFailedBlockWithMsg:@"Config Axis Status Error" block:failedBlock];
+                return;
+            }
         }
         moko_dispatch_main_safe(^{
             if (sucBlock) {
@@ -72,6 +86,31 @@
 - (BOOL)configInterval {
     __block BOOL success = NO;
     [MKMTInterface mt_configHeartbeatInterval:[self.interval integerValue] sucBlock:^{
+        success = YES;
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readAxisStatus {
+    __block BOOL success = NO;
+    [MKMTInterface mt_readAxisSwitchStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.isOn = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)configAxisStatus {
+    __block BOOL success = NO;
+    [MKMTInterface mt_configAxisSwitchStatus:self.isOn sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

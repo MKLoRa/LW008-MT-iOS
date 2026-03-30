@@ -241,6 +241,31 @@
           ]
         },
         {
+          "name": "BatteryConsumptionPage",
+          "subspecs": [
+            {
+              "name": "Controller",
+              "source_files": "MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/Controller/**",
+              "dependencies": {
+                "MKLoRaWAN-MT/Functions/BatteryConsumptionPage/Model": [
+
+                ],
+                "MKLoRaWAN-MT/Functions/BatteryConsumptionPage/View": [
+
+                ]
+              }
+            },
+            {
+              "name": "Model",
+              "source_files": "MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/Model/**"
+            },
+            {
+              "name": "View",
+              "source_files": "MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/View/**"
+            }
+          ]
+        },
+        {
           "name": "BleFixPage",
           "subspecs": [
             {
@@ -328,6 +353,9 @@
 
                 ],
                 "MKLoRaWAN-MT/Functions/DebuggerPage/Controller": [
+
+                ],
+                "MKLoRaWAN-MT/Functions/BatteryConsumptionPage/Controller": [
 
                 ]
               }

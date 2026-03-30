@@ -64,6 +64,80 @@
                              failureBlock:failedBlock];
 }
 
+#pragma mark ********************Battery**********************
+
++ (void)mt_readLowPowerLoRaVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock{
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerLoRaVoltageThresholdOperation
+                     cmdFlag:@"01"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readLowPowerLoRaMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerLoRaMinSampleIntervalOperation
+                     cmdFlag:@"02"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readLowPowerLoRaSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerLoRaSampleTimesOperation
+                     cmdFlag:@"03"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readLowPowerGPSVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                           failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerGPSVoltageThresholdOperation
+                     cmdFlag:@"04"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readLowPowerGPSMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerGPSMinSampleIntervalOperation
+                     cmdFlag:@"05"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readLowPowerGPSSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadLowPowerGPSSampleTimesOperation
+                     cmdFlag:@"06"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readNewBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadNewBatteryInformationOperation
+                     cmdFlag:@"08"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readNewLastCycleBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                              failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadNewLastCycleBatteryInformationOperation
+                     cmdFlag:@"09"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readNewAllCycleBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadNewAllCycleBatteryInformationOperation
+                     cmdFlag:@"0a"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 #pragma mark ****************************************System************************************************
 
 + (void)mt_readTimeZoneWithSucBlock:(void (^)(id returnData))sucBlock
@@ -166,6 +240,14 @@
                                   failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_mt_taskReadBatteryInformationOperation
                      cmdFlag:@"25"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)mt_readAxisSwitchStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_mt_taskReadAxisSwitchStatusOperation
+                     cmdFlag:@"29"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
 }

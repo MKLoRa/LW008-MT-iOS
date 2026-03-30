@@ -144,7 +144,200 @@ NSString *const mk_mt_contentKey = @"mk_mt_contentKey";
     NSDictionary *resultDic = @{};
     
     if ([cmd isEqualToString:@"01"]) {
+        //读取LORA低电判定条件-电压值
+        resultDic = @{
+            @"threshold":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerLoRaVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"02"]) {
+        //读取LORA低电判定条件-最小采样间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerLoRaMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"03"]) {
+        //读取LORA低电判定条件-连续采样次数
+        resultDic = @{
+            @"times":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerLoRaSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"04"]) {
+        //读取GPS低电判定条件-电压值
+        resultDic = @{
+            @"threshold":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerGPSVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"05"]) {
+        //读取GPS低电判定条件-最小采样间隔
+        resultDic = @{
+            @"interval":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerGPSMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"06"]) {
+        //读取GPS低电判定条件-连续采样次数
+        resultDic = @{
+            @"times":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, content.length)],
+        };
+        operationID = mk_mt_taskReadLowPowerGPSSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"08"]) {
+        //读取电池信息
+        NSInteger index = 0;
+        NSString *workTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
         
+        NSString *advCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *axisWakeupTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *bleScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *wifiScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsL76PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsLR1110PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *stationaryTotalTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *motionPositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+                
+        NSString *loraSendCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *loraPowerConsumption = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *batteryPower = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        
+        resultDic = @{
+            @"workTimes":workTimes,
+            @"advCount":advCount,
+            @"axisWakeupTimes":axisWakeupTimes,
+            @"bleScanTime":bleScanTime,
+            @"wifiScanTime":wifiScanTime,
+            @"gpsL76PositionTime":gpsL76PositionTime,
+            @"gpsLR1110PositionTime":gpsLR1110PositionTime,
+            @"stationaryTotalTime":stationaryTotalTime,
+            @"motionPositionTime":motionPositionTime,            
+            @"loraSendCount":loraSendCount,
+            @"loraPowerConsumption":loraPowerConsumption,
+            @"batteryPower":batteryPower
+        };
+        operationID = mk_mt_taskReadNewBatteryInformationOperation;
+    }else if ([cmd isEqualToString:@"09"]) {
+        //读取上一周期电池电量消耗
+        NSInteger index = 0;
+        NSString *workTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *advCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *axisWakeupTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *bleScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *wifiScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsL76PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsLR1110PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *stationaryTotalTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *motionPositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+                
+        NSString *loraSendCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *loraPowerConsumption = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *batteryPower = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        
+        resultDic = @{
+            @"workTimes":workTimes,
+            @"advCount":advCount,
+            @"axisWakeupTimes":axisWakeupTimes,
+            @"bleScanTime":bleScanTime,
+            @"wifiScanTime":wifiScanTime,
+            @"gpsL76PositionTime":gpsL76PositionTime,
+            @"gpsLR1110PositionTime":gpsLR1110PositionTime,
+            @"stationaryTotalTime":stationaryTotalTime,
+            @"motionPositionTime":motionPositionTime,
+            @"loraSendCount":loraSendCount,
+            @"loraPowerConsumption":loraPowerConsumption,
+            @"batteryPower":batteryPower
+        };
+        operationID = mk_mt_taskReadNewLastCycleBatteryInformationOperation;
+    }else if ([cmd isEqualToString:@"0a"]) {
+        //读取所有周期电池电量消耗
+        NSInteger index = 0;
+        NSString *workTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *advCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *axisWakeupTimes = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *bleScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *wifiScanTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsL76PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *gpsLR1110PositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *stationaryTotalTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *motionPositionTime = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+                
+        NSString *loraSendCount = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *loraPowerConsumption = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        index += 8;
+        
+        NSString *batteryPower = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(index, 8)];
+        
+        resultDic = @{
+            @"workTimes":workTimes,
+            @"advCount":advCount,
+            @"axisWakeupTimes":axisWakeupTimes,
+            @"bleScanTime":bleScanTime,
+            @"wifiScanTime":wifiScanTime,
+            @"gpsL76PositionTime":gpsL76PositionTime,
+            @"gpsLR1110PositionTime":gpsLR1110PositionTime,
+            @"stationaryTotalTime":stationaryTotalTime,
+            @"motionPositionTime":motionPositionTime,
+            @"loraSendCount":loraSendCount,
+            @"loraPowerConsumption":loraPowerConsumption,
+            @"batteryPower":batteryPower
+        };
+        operationID = mk_mt_taskReadNewAllCycleBatteryInformationOperation;
     }else if ([cmd isEqualToString:@"14"]) {
         //读取时区
         resultDic = @{
@@ -249,6 +442,13 @@ NSString *const mk_mt_contentKey = @"mk_mt_contentKey";
             @"batteryPower":batteryPower
         };
         operationID = mk_mt_taskReadBatteryInformationOperation;
+    }else if ([cmd isEqualToString:@"29"]) {
+        //读取三轴功能开关
+        BOOL isOn = ([content isEqualToString:@"01"]);
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+        operationID = mk_mt_taskReadAxisSwitchStatusOperation;
     }else if ([cmd isEqualToString:@"30"]) {
         //读取密码开关
         BOOL need = ([content isEqualToString:@"01"]);
@@ -995,7 +1195,26 @@ NSString *const mk_mt_contentKey = @"mk_mt_contentKey";
     BOOL success = [content isEqualToString:@"01"];
     
     if ([cmd isEqualToString:@"01"]) {
-        //
+        //配置LoRa低电判断条件:低电电压值
+        operationID = mk_mt_taskConfigLowPowerLoRaVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"02"]) {
+        //配置LoRa低电判断条件:最小采样间隔
+        operationID = mk_mt_taskConfigLowPowerLoRaMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"03"]) {
+        //配置LoRa低电判断条件:连续采样次数
+        operationID = mk_mt_taskConfigLowPowerLoRaSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"04"]) {
+        //配置GPS低电判断条件:低电电压值
+        operationID = mk_mt_taskConfigLowPowerGPSVoltageThresholdOperation;
+    }else if ([cmd isEqualToString:@"05"]) {
+        //配置GPS低电判断条件:最小采样间隔
+        operationID = mk_mt_taskConfigLowPowerGPSMinSampleIntervalOperation;
+    }else if ([cmd isEqualToString:@"06"]) {
+        //配置GPS低电判断条件:连续采样次数
+        operationID = mk_mt_taskConfigLowPowerGPSSampleTimesOperation;
+    }else if ([cmd isEqualToString:@"07"]) {
+        //清除电池电量数据
+        operationID = mk_mt_taskBatteryNewResetOperation;
     }else if ([cmd isEqualToString:@"10"]) {
         //关机
         operationID = mk_mt_taskPowerOffOperation;
@@ -1035,6 +1254,9 @@ NSString *const mk_mt_contentKey = @"mk_mt_contentKey";
     }else if ([cmd isEqualToString:@"26"]) {
         //清除电池电量数据
         operationID = mk_mt_taskBatteryResetOperation;
+    }else if ([cmd isEqualToString:@"29"]) {
+        //配置三轴功能开关
+        operationID = mk_mt_taskConfigAxisSwitchStatusOperation;
     }else if ([cmd isEqualToString:@"30"]) {
         //配置是否需要连接密码
         operationID = mk_mt_taskConfigNeedPasswordOperation;

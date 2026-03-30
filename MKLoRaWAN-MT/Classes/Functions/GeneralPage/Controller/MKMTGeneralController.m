@@ -21,6 +21,9 @@
 #import "MKTextFieldCell.h"
 #import "MKNormalTextCell.h"
 #import "MKTableSectionLineHeader.h"
+#import "MKTextSwitchCell.h"
+
+#import "MKMTConnectModel.h"
 
 #import "MKMTGeneralPageModel.h"
 
@@ -31,7 +34,8 @@
 
 @interface MKMTGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
-MKTextFieldCellDelegate>
+MKTextFieldCellDelegate,
+mk_textSwitchCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -44,6 +48,8 @@ MKTextFieldCellDelegate>
 @property (nonatomic, strong)NSMutableArray *section3List;
 
 @property (nonatomic, strong)NSMutableArray *section4List;
+
+@property (nonatomic, strong)NSMutableArray *section5List;
 
 @property (nonatomic, strong)NSMutableArray *headerList;
 
@@ -143,6 +149,10 @@ MKTextFieldCellDelegate>
     if (section == 4) {
         return self.section4List.count;
     }
+    if (section == 5) {
+        return ([MKMTConnectModel shared].isV109 ? self.section5List.count : 0);
+    }
+    
     return 0;
 }
 
@@ -167,8 +177,14 @@ MKTextFieldCellDelegate>
         cell.dataModel = self.section3List[indexPath.row];
         return cell;
     }
-    MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
-    cell.dataModel = self.section4List[indexPath.row];
+    if (indexPath.section == 4) {
+        MKTextFieldCell *cell = [MKTextFieldCell initCellWithTableView:tableView];
+        cell.dataModel = self.section4List[indexPath.row];
+        cell.delegate = self;
+        return cell;
+    }
+    MKTextSwitchCell *cell = [MKTextSwitchCell initCellWithTableView:tableView];
+    cell.dataModel = self.section5List[indexPath.row];
     cell.delegate = self;
     return cell;
 }
@@ -183,6 +199,20 @@ MKTextFieldCellDelegate>
         self.dataModel.interval = value;
         MKTextFieldCellModel *cellModel = self.section4List[0];
         cellModel.textFieldValue = value;
+        return;
+    }
+}
+
+#pragma mark - mk_textSwitchCellDelegate
+/// 开关状态发生改变了
+/// @param isOn 当前开关状态
+/// @param index 当前cell所在的index
+- (void)mk_textSwitchCellStatusChanged:(BOOL)isOn index:(NSInteger)index {
+    if (index == 0) {
+        //3-Axis Switch
+        self.dataModel.isOn = isOn;
+        MKTextSwitchCellModel *cellModel = self.section5List[0];
+        cellModel.isOn = isOn;
         return;
     }
 }
@@ -217,9 +247,12 @@ MKTextFieldCellDelegate>
 }
 
 - (void)updateCellValues {
-    MKTextFieldCellModel *cellModel = self.section4List[0];
-    cellModel.textFieldValue = self.dataModel.interval;
-    [self.tableView mk_reloadSection:4 withRowAnimation:UITableViewRowAnimationNone];
+    MKTextFieldCellModel *intervalModel = self.section4List[0];
+    intervalModel.textFieldValue = self.dataModel.interval;
+    
+    MKTextSwitchCellModel *axisStatusModel = self.section5List[0];
+    axisStatusModel.isOn = self.dataModel.isOn;
+    [self.tableView reloadData];
 }
 
 #pragma mark - loadSectionDatas
@@ -229,8 +262,9 @@ MKTextFieldCellDelegate>
     [self loadSection2Datas];
     [self loadSection3Datas];
     [self loadSection4Datas];
+    [self loadSection5Datas];
     
-    for (NSInteger i = 0; i < 5; i ++) {
+    for (NSInteger i = 0; i < 6; i ++) {
         MKTableSectionLineHeaderModel *headerModel = [[MKTableSectionLineHeaderModel alloc] init];
         [self.headerList addObject:headerModel];
     }
@@ -275,6 +309,13 @@ MKTextFieldCellDelegate>
     cellModel.maxLength = 5;
     cellModel.unit = @"S";
     [self.section4List addObject:cellModel];
+}
+
+- (void)loadSection5Datas {
+    MKTextSwitchCellModel *cellModel = [[MKTextSwitchCellModel alloc] init];
+    cellModel.index = 0;
+    cellModel.msg = @"3-Axis Switch";
+    [self.section5List addObject:cellModel];
 }
 
 #pragma mark - UI
@@ -333,6 +374,13 @@ MKTextFieldCellDelegate>
         _section4List = [NSMutableArray array];
     }
     return _section4List;
+}
+
+- (NSMutableArray *)section5List {
+    if (!_section5List) {
+        _section5List = [NSMutableArray array];
+    }
+    return _section5List;
 }
 
 - (NSMutableArray *)headerList {

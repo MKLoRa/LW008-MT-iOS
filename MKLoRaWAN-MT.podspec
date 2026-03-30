@@ -155,6 +155,23 @@ TODO: Add long description of the pod here.
       end
     end
     
+    ss.subspec 'BatteryConsumptionPage' do |sss|
+      sss.subspec 'Controller' do |ssss|
+        ssss.source_files = 'MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/Controller/**'
+        
+        ssss.dependency 'MKLoRaWAN-MT/Functions/BatteryConsumptionPage/Model'
+        ssss.dependency 'MKLoRaWAN-MT/Functions/BatteryConsumptionPage/View'
+      end
+      
+      sss.subspec 'Model' do |ssss|
+        ssss.source_files = 'MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/Model/**'
+      end
+      
+      sss.subspec 'View' do |ssss|
+        ssss.source_files = 'MKLoRaWAN-MT/Classes/Functions/BatteryConsumptionPage/View/**'
+      end
+    end
+    
     ss.subspec 'BleFixPage' do |sss|
       sss.subspec 'Controller' do |ssss|
         ssss.source_files = 'MKLoRaWAN-MT/Classes/Functions/BleFixPage/Controller/**'
@@ -214,6 +231,7 @@ TODO: Add long description of the pod here.
         ssss.dependency 'MKLoRaWAN-MT/Functions/UpdatePage/Controller'
         ssss.dependency 'MKLoRaWAN-MT/Functions/SelftestPage/Controller'
         ssss.dependency 'MKLoRaWAN-MT/Functions/DebuggerPage/Controller'
+        ssss.dependency 'MKLoRaWAN-MT/Functions/BatteryConsumptionPage/Controller'
       end
       
       sss.subspec 'Model' do |ssss|

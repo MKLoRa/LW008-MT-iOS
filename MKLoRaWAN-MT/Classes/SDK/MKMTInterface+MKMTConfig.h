@@ -12,6 +12,62 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKMTInterface (MKMTConfig)
 
+#pragma mark ********************Battery**********************
+
+/// Low Power LoRa Voltage Threshold.
+/// @param threshold 44~64,unit:0.05v. 44=2.2v, 64=3.2v.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerLoRaVoltageThreshold:(NSInteger)threshold
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power LoRa Min. Sample Interval.
+/// @param interval 1Min~1440Mins.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerLoRaMinSampleInterval:(NSInteger)interval
+                                      sucBlock:(void (^)(void))sucBlock
+                                   failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power LoRa Sample Times.
+/// @param times 1~100.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerLoRaSampleTimes:(NSInteger)times
+                                sucBlock:(void (^)(void))sucBlock
+                             failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Voltage Threshold.
+/// @param threshold 44~64,unit:0.05v. 44=2.2v, 64=3.2v.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerGPSVoltageThreshold:(NSInteger)threshold
+                                    sucBlock:(void (^)(void))sucBlock
+                                 failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Min. Sample Interval.
+/// @param interval 1Min~1440Mins.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerGPSMinSampleInterval:(NSInteger)interval
+                                     sucBlock:(void (^)(void))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Sample Times.
+/// @param times 1~100.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configLowPowerGPSSampleTimes:(NSInteger)times
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Battery Reset.(V1.0.9 or Later)
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_batteryNewResetWithSucBlock:(void (^)(void))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock;
+
 #pragma mark ****************************************System************************************************
 
 /// Device shutdown.
@@ -109,6 +165,14 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)mt_batteryResetWithSucBlock:(void (^)(void))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// 3-Axis switch status.
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_configAxisSwitchStatus:(BOOL)isOn
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock;
 
 #pragma mark ****************************************蓝牙相关参数************************************************
 

@@ -46,7 +46,142 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)mt_readManufacturerWithSucBlock:(void (^)(id returnData))sucBlock
                             failedBlock:(void (^)(NSError *error))failedBlock;
 
-#pragma mark ****************************************System************************************************
+#pragma mark ********************Battery**********************
+
+/// Low Power LoRa Voltage Threshold.
+/*
+ @{
+    @"threshold":@"58",  //Unit:0.05v   58=2.9v
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerLoRaVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power LoRa Min. Sample Interval.
+/*
+ @{
+    @"interval":@"60",  //Unit:mins
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerLoRaMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power LoRa Sample Times.
+/*
+ @{
+    @"times":@"10",  //Unit:times
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerLoRaSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                       failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Voltage Threshold.
+/*
+ @{
+    @"threshold":@"58",  //Unit:0.05v   58=2.9v
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerGPSVoltageThresholdWithSucBlock:(void (^)(id returnData))sucBlock
+                                           failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Min. Sample Interval.
+/*
+ @{
+    @"interval":@"60",  //Unit:mins
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerGPSMinSampleIntervalWithSucBlock:(void (^)(id returnData))sucBlock
+                                            failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Low Power GPS Sample Times.
+/*
+ @{
+    @"times":@"10",  //Unit:times
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readLowPowerGPSSampleTimesWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Current Cycle Battery Information.(V1.0.9 or later)
+/*
+ @{
+ @{
+ @"workTimes":@"65535",         //Device working times.(Unit:s)
+ @"advCount":@"65535",          //The number of Bluetooth broadcasts by the device.
+ @"axisWakeupTimes":@"11111",       //Three-axis sensor wake-up times.(Unit:s)
+ @"bleScanTime":@"65535".          //The bluetooth scan duration.(Unit:s)
+ @"wifiScanTime":@"65535".          //The GPS fix total time.(Unit:s)
+ @"gpsL76PositionTime":@"65535".          //The position time of GPS_L76K.(Unit:s)
+ @"gpsLR1110PositionTime":@"65535".          //The position time of GPS_LR1110.(Unit:s)
+ @"stationaryTotalTime":@"65535".          //Number of stationary positioning times in motion mode.(Unit:s)
+ @"motionPositionTime":@"65535".          //Number of motion positioning times in sports mode
+ @"loraSendCount":@"10000",     //Number of LoRaWAN transmissions.
+ @"loraPowerConsumption":@"50000",      //Power consumption of LoRaWAN sending and receiving data.(Unit:mAS)
+ @"batteryPower":@"33500"       //Total battery power consumption.(Unit:0.001mAH)
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readNewBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Last Cycle Battery Information.(V1.0.9 or later)
+/*
+ @{
+ @"workTimes":@"65535",         //Device working times.(Unit:s)
+ @"advCount":@"65535",          //The number of Bluetooth broadcasts by the device.
+ @"axisWakeupTimes":@"11111",       //Three-axis sensor wake-up times.(Unit:s)
+ @"bleScanTime":@"65535".          //The bluetooth scan duration.(Unit:s)
+ @"wifiScanTime":@"65535".          //The GPS fix total time.(Unit:s)
+ @"gpsL76PositionTime":@"65535".          //The position time of GPS_L76K.(Unit:s)
+ @"gpsLR1110PositionTime":@"65535".          //The position time of GPS_LR1110.(Unit:s)
+ @"stationaryTotalTime":@"65535".          //Number of stationary positioning times in motion mode.(Unit:s)
+ @"motionPositionTime":@"65535".          //Number of motion positioning times in sports mode
+ @"loraSendCount":@"10000",     //Number of LoRaWAN transmissions.
+ @"loraPowerConsumption":@"50000",      //Power consumption of LoRaWAN sending and receiving data.(Unit:mAS)
+ @"batteryPower":@"33500"       //Total battery power consumption.(Unit:0.001mAH)
+ };
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readNewLastCycleBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                              failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// All Cycles Battery Information.(V1.0.9 or later)
+/*
+ @{
+ @"workTimes":@"65535",         //Device working times.(Unit:s)
+ @"advCount":@"65535",          //The number of Bluetooth broadcasts by the device.
+ @"axisWakeupTimes":@"11111",       //Three-axis sensor wake-up times.(Unit:s)
+ @"bleScanTime":@"65535".          //The bluetooth scan duration.(Unit:s)
+ @"wifiScanTime":@"65535".          //The GPS fix total time.(Unit:s)
+ @"gpsL76PositionTime":@"65535".          //The position time of GPS_L76K.(Unit:s)
+ @"gpsLR1110PositionTime":@"65535".          //The position time of GPS_LR1110.(Unit:s)
+ @"stationaryTotalTime":@"65535".          //Number of stationary positioning times in motion mode.(Unit:s)
+ @"motionPositionTime":@"65535".          //Number of motion positioning times in sports mode
+ @"loraSendCount":@"10000",     //Number of LoRaWAN transmissions.
+ @"loraPowerConsumption":@"50000",      //Power consumption of LoRaWAN sending and receiving data.(Unit:mAS)
+ @"batteryPower":@"33500"       //Total battery power consumption.(Unit:0.001mAH)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readNewAllCycleBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
+                                             failedBlock:(void (^)(NSError *error))failedBlock;
+
+#pragma mark ********************System***********************
 
 /// Read the time zone of the device.
 /*
@@ -200,6 +335,11 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)mt_readBatteryInformationWithSucBlock:(void (^)(id returnData))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// 3-Axis switch status.
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)mt_readAxisSwitchStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock;
 
 #pragma mark ****************************************蓝牙相关参数************************************************
 

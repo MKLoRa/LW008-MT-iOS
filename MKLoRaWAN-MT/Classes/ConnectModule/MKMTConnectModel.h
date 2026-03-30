@@ -23,6 +23,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy, readonly)NSString *macAddress;
 
+/// 是否支持电池管理参数
+@property (nonatomic, assign)BOOL isV109;
+
 /// 连接设备
 /// @param peripheral 设备
 /// @param password 密码
