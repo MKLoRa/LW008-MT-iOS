@@ -12,7 +12,7 @@
 
 #import "MKMTCentralManager.h"
 
-@import iOSDFULibrary;
+@import NordicDFU;
 
 static NSString *const dfuUpdateDomain = @"com.moko.dfuUpdateDomain";
 
