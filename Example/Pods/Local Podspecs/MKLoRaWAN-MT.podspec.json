@@ -1,0 +1,133 @@
+{
+  "name": "MKLoRaWAN-MT",
+  "version": "0.0.5",
+  "summary": "LW008-MT.",
+  "description": "TODO: Add long description of the pod here.",
+  "homepage": "https://github.com/MKLoRa/LW008-MT-iOS",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": {
+    "aadyx2007@163.com": "aadyx2007@163.com"
+  },
+  "source": {
+    "git": "https://github.com/MKLoRa/LW008-MT-iOS.git",
+    "tag": "0.0.5"
+  },
+  "platforms": {
+    "ios": "18.0"
+  },
+  "resource_bundles": {
+    "MKLoRaWAN-MT": [
+      "MKLoRaWAN-MT/Assets/*.png"
+    ]
+  },
+  "subspecs": [
+    {
+      "name": "CTMediator",
+      "source_files": "MKLoRaWAN-MT/Classes/CTMediator/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "CTMediator": [
+
+        ]
+      }
+    },
+    {
+      "name": "DatabaseManager",
+      "source_files": "MKLoRaWAN-MT/Classes/DatabaseManager/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "FMDB": [
+
+        ]
+      }
+    },
+    {
+      "name": "SDK",
+      "source_files": "MKLoRaWAN-MT/Classes/SDK/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseBleModule": [
+
+        ]
+      }
+    },
+    {
+      "name": "Target",
+      "source_files": "MKLoRaWAN-MT/Classes/Target/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-MT/Functions": [
+
+        ]
+      }
+    },
+    {
+      "name": "ConnectModule",
+      "source_files": "MKLoRaWAN-MT/Classes/ConnectModule/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-MT/SDK": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ]
+      }
+    },
+    {
+      "name": "Expand",
+      "source_files": "MKLoRaWAN-MT/Classes/Expand/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ]
+      }
+    },
+    {
+      "name": "Functions",
+      "source_files": "MKLoRaWAN-MT/Classes/Functions/**/*.{h,m}",
+      "dependencies": {
+        "MKLoRaWAN-MT/SDK": [
+
+        ],
+        "MKLoRaWAN-MT/DatabaseManager": [
+
+        ],
+        "MKLoRaWAN-MT/CTMediator": [
+
+        ],
+        "MKLoRaWAN-MT/ConnectModule": [
+
+        ],
+        "MKLoRaWAN-MT/Expand": [
+
+        ],
+        "MKBaseModuleLibrary": [
+
+        ],
+        "MKCustomUIModule": [
+
+        ],
+        "HHTransition": [
+
+        ],
+        "MLInputDodger": [
+
+        ],
+        "NordicDFU": [
+          "4.16.0"
+        ],
+        "MKIotDMApp/LoginManager": [
+
+        ]
+      }
+    }
+  ]
+}
