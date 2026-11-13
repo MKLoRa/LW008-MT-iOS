@@ -28,9 +28,11 @@
 
 #import "MKMTBleFixDataModel.h"
 
-#import "MKMTFilterByMacController.h"
-#import "MKMTFilterByAdvNameController.h"
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
 #import "MKMTFilterByRawDataController.h"
+#import "MKMTFilterByMacModel.h"
+#import "MKMTFilterByAdvNameModel.h"
 
 @interface MKMTBleFixController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -110,13 +112,19 @@ MKMTFilterRelationshipCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 4 && indexPath.row == 0) {
         //Filter by MAC
-        MKMTFilterByMacController *vc = [[MKMTFilterByMacController alloc] init];
+        MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+        MKMTFilterByMacModel *model = [[MKMTFilterByMacModel alloc] init];
+        model.pageTitle = @"Filter by MAC";
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 4 && indexPath.row == 1) {
         //Filter by ADV Name
-        MKMTFilterByAdvNameController *vc = [[MKMTFilterByAdvNameController alloc] init];
+        MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+        MKMTFilterByAdvNameModel *model = [[MKMTFilterByAdvNameModel alloc] init];
+        model.pageTitle = @"Filter by ADV Name";
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
