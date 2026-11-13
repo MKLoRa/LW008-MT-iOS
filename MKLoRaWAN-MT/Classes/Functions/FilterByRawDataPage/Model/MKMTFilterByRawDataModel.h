@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKFilterByRawDataProtocol.h"
+#import "MKMTFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMTFilterByRawDataModel : NSObject<MKFilterByRawDataProtocol>
+@interface MKMTFilterByRawDataModel : NSObject<MKMTFilterByRawDataProtocol>
 
 @end
 
