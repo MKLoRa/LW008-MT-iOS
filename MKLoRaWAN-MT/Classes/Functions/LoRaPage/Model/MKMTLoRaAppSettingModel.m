@@ -1,19 +1,19 @@
 //
-//  MKMTPeriodicModeModel.m
+//  MKMTLoRaAppSettingModel.m
 //  MKLoRaWAN-MT_Example
 //
-//  Created by aa on 2021/5/24.
-//  Copyright © 2021 aadyx2007@163.com. All rights reserved.
+//  Created by aa on 2022/3/16.
+//  Copyright © 2022 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKMTPeriodicModeModel.h"
+#import "MKMTLoRaAppSettingModel.h"
 
 #import "MKMacroDefines.h"
 
 #import "MKMTInterface.h"
 #import "MKMTInterface+MKMTConfig.h"
 
-@interface MKMTPeriodicModeModel ()
+@interface MKMTLoRaAppSettingModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
@@ -21,16 +21,16 @@
 
 @end
 
-@implementation MKMTPeriodicModeModel
+@implementation MKMTLoRaAppSettingModel
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
-        if (![self readStrategy]) {
-            [self operationFailedBlockWithMsg:@"Read Positioning Strategy Error" block:failedBlock];
+        if (![self readTimeSyncInterval]) {
+            [self operationFailedBlockWithMsg:@"Read Time Sync Interval Error" block:failedBlock];
             return;
         }
-        if (![self readReportInterval]) {
-            [self operationFailedBlockWithMsg:@"Read Report Interval Error" block:failedBlock];
+        if (![self readNetworkCheckInterval]) {
+            [self operationFailedBlockWithMsg:@"Read Network Check Interval Error" block:failedBlock];
             return;
         }
         moko_dispatch_main_safe(^{
@@ -47,12 +47,12 @@
             [self operationFailedBlockWithMsg:@"Opps！Save failed. Please check the input characters and try again." block:failedBlock];
             return;
         }
-        if (![self configStrategy]) {
-            [self operationFailedBlockWithMsg:@"Config Positioning Strategy Error" block:failedBlock];
+        if (![self configTimeSyncInterval]) {
+            [self operationFailedBlockWithMsg:@"Config Time Sync Interval Error" block:failedBlock];
             return;
         }
-        if (![self configReportInterval]) {
-            [self operationFailedBlockWithMsg:@"Config Report Interval Error" block:failedBlock];
+        if (![self configNetworkCheckInterval]) {
+            [self operationFailedBlockWithMsg:@"Config Network Check Interval Error" block:failedBlock];
             return;
         }
         moko_dispatch_main_safe(^{
@@ -64,11 +64,12 @@
 }
 
 #pragma mark - interface
-- (BOOL)readStrategy {
+
+- (BOOL)readTimeSyncInterval {
     __block BOOL success = NO;
-    [MKMTInterface mt_readPeriodicModePositioningStrategyWithSucBlock:^(id  _Nonnull returnData) {
+    [MKMTInterface mt_readLorawanTimeSyncIntervalWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.strategy = [returnData[@"result"][@"strategy"] integerValue];
+        self.timeSyncInterval = returnData[@"result"][@"interval"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -77,9 +78,9 @@
     return success;
 }
 
-- (BOOL)configStrategy {
+- (BOOL)configTimeSyncInterval {
     __block BOOL success = NO;
-    [MKMTInterface mt_configPeriodicModePositioningStrategy:self.strategy sucBlock:^{
+    [MKMTInterface mt_configTimeSyncInterval:[self.timeSyncInterval integerValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -89,11 +90,11 @@
     return success;
 }
 
-- (BOOL)readReportInterval {
+- (BOOL)readNetworkCheckInterval {
     __block BOOL success = NO;
-    [MKMTInterface mt_readPeriodicModeReportIntervalWithSucBlock:^(id  _Nonnull returnData) {
+    [MKMTInterface mt_readLorawanNetworkCheckIntervalWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
-        self.interval = returnData[@"result"][@"interval"];
+        self.checkInterval = returnData[@"result"][@"interval"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -102,9 +103,9 @@
     return success;
 }
 
-- (BOOL)configReportInterval {
+- (BOOL)configNetworkCheckInterval {
     __block BOOL success = NO;
-    [MKMTInterface mt_configPeriodicModeReportInterval:[self.interval longLongValue] sucBlock:^{
+    [MKMTInterface mt_configLorawanNetworkCheckInterval:[self.checkInterval integerValue] sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -117,7 +118,7 @@
 #pragma mark - private method
 - (void)operationFailedBlockWithMsg:(NSString *)msg block:(void (^)(NSError *error))block {
     moko_dispatch_main_safe(^{
-        NSError *error = [[NSError alloc] initWithDomain:@"periodicModeParams"
+        NSError *error = [[NSError alloc] initWithDomain:@"LoRaAppSettingParams"
                                                     code:-999
                                                 userInfo:@{@"errorInfo":msg}];
         block(error);
@@ -125,7 +126,10 @@
 }
 
 - (BOOL)validParams {
-    if (!ValidStr(self.interval) || [self.interval integerValue] < 30 || [self.interval integerValue] > 86400) {
+    if (!ValidStr(self.timeSyncInterval) || [self.timeSyncInterval integerValue] < 0 || [self.timeSyncInterval integerValue] > 255) {
+        return NO;
+    }
+    if (!ValidStr(self.checkInterval) || [self.checkInterval integerValue] < 0 || [self.checkInterval integerValue] > 255) {
         return NO;
     }
     return YES;
@@ -141,9 +145,19 @@
 
 - (dispatch_queue_t)readQueue {
     if (!_readQueue) {
-        _readQueue = dispatch_queue_create("periodicModeQueue", DISPATCH_QUEUE_SERIAL);
+        _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
 }
+
+
+- (BOOL)hideMessageType {
+    return YES;
+}
+
+- (NSString *)checkIntervalTitle {
+    return @"Network Check Interval";
+}
+
 
 @end
