@@ -1,16 +1,18 @@
 //
-//  MKMTFilterByRawDataController.h
+//  MKMTFilterByRawDataModel.h
 //  MKLoRaWAN-MT_Example
 //
 //  Created by aa on 2022/3/18.
 //  Copyright © 2022 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKBaseViewController.h"
+#import <Foundation/Foundation.h>
+
+#import "MKMTFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMTFilterByRawDataController : MKBaseViewController
+@interface MKMTFilterByRawDataModel : NSObject<MKMTFilterByRawDataProtocol>
 
 @end
 
