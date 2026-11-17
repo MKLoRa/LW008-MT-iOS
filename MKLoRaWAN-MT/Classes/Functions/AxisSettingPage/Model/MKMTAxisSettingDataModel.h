@@ -7,10 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "MKLoRaAxisSettingPageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMTAxisSettingDataModel : NSObject
+@interface MKMTAxisSettingDataModel : NSObject<MKLoRaAxisSettingPageProtocol>
 
 @property (nonatomic, copy)NSString *wakeupThreshold;
 

@@ -1,0 +1,71 @@
+//
+//  MKMTDebuggerModel.m
+//  MKLoRaWAN-MT_Example
+//
+//  Created by aa on 2023/7/5.
+//  Copyright © 2023 aadyx2007@163.com. All rights reserved.
+//
+
+#import "MKMTDebuggerModel.h"
+
+#import "MKMTCentralManager.h"
+#import "MKMTLogDatabaseManager.h"
+
+@interface MKMTDebuggerModel ()<mk_mt_centralManagerLogDelegate>
+
+@property (nonatomic, copy)void (^logBlock)(NSString *log);
+
+@end
+
+@implementation MKMTDebuggerModel
+
+#pragma mark - MKLoRaDebuggerPageProtocol
+- (void)fetchLogDataWithSucBlock:(void (^)(NSArray<NSDictionary *> * _Nonnull))sucBlock
+                     failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
+    [MKMTLogDatabaseManager readLocalLogsWithMacAddress:self.macAddress
+                                               sucBlock:sucBlock
+                                            failedBlock:failedBlock];
+}
+
+- (void)deleteAllLogsWithSucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
+    [MKMTLogDatabaseManager deleteDatasWithMacAddress:self.macAddress
+                                             sucBlock:sucBlock
+                                          failedBlock:failedBlock];
+}
+
+- (void)insertLogDatas:(NSArray<NSDictionary *> *)logList
+            macAddress:(NSString *)macAddress
+             sucBlock:(void (^)(void))sucBlock
+          failedBlock:(void (^)(NSError * _Nonnull))failedBlock {
+    [MKMTLogDatabaseManager insertLogDatas:logList
+                                macAddress:macAddress
+                                  sucBlock:sucBlock
+                               failedBlock:failedBlock];
+}
+
+- (void)startDebuggerModeWithLogBlock:(void (^)(NSString * _Nonnull))logBlock {
+    self.logBlock = logBlock;
+    [MKMTCentralManager shared].logDelegate = self;
+    [[MKMTCentralManager shared] notifyLogData:YES];
+}
+
+- (void)stopDebuggerMode {
+    self.logBlock = nil;
+    [[MKMTCentralManager shared] notifyLogData:NO];
+}
+
+#pragma mark - mk_mt_centralManagerLogDelegate
+- (void)mk_mt_receiveLog:(NSString *)deviceLog {
+    if (!self.logBlock || deviceLog.length == 0) {
+        return;
+    }
+    self.logBlock(deviceLog);
+}
+
+#pragma mark - getter
+- (BOOL)isDeviceConnected {
+    return ([MKMTCentralManager shared].connectStatus == mk_mt_centralConnectStatusConnected);
+}
+
+@end

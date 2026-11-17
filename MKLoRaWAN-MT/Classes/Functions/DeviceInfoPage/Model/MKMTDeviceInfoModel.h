@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaDeviceInfoPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMTDeviceInfoModel : NSObject
+@interface MKMTDeviceInfoModel : NSObject<MKLoRaDeviceInfoPageProtocol>
 
 /**
  软件版本
@@ -26,6 +28,11 @@ NS_ASSUME_NONNULL_BEGIN
  硬件版本
  */
 @property (nonatomic, copy)NSString *hardware;
+
+/**
+ 电池电压，单位mV
+ */
+@property (nonatomic, copy)NSString *voltage;
 
 /**
  mac地址
