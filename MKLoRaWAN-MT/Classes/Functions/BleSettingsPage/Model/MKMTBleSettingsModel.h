@@ -8,11 +8,18 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaBleSettingsPageProtocol.h"
+
+@class UIViewController;
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMTBleSettingsModel : NSObject
+@interface MKMTBleSettingsModel : NSObject <MKLoRaBleSettingsPageProtocol>
 
 @property (nonatomic, copy)NSString *advName;
+
+/// 本模块无 ADV Interval，保留属性以满足基础库协议
+@property (nonatomic, copy)NSString *interval;
 
 /*
  0,   //RadioTxPower:-40dBm
@@ -36,6 +43,12 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *timeout;
 
 @property (nonatomic, assign)BOOL needPassword;
+
+/// 本模块无 Beacon Mode，保留属性以满足基础库协议，默认 NO
+@property (nonatomic, assign)BOOL beaconMode;
+
+/// Change Password 弹窗所需的控制器（weak 持有）
+@property (nonatomic, weak)UIViewController *settingsController;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
