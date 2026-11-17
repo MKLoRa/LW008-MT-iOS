@@ -40,6 +40,10 @@
             [self operationFailedBlockWithMsg:@"Read hardware error" block:failedBlock];
             return ;
         }
+        if (![self readVoltage]) {
+            [self operationFailedBlockWithMsg:@"Read voltage error" block:failedBlock];
+            return ;
+        }
         if (![self readFirmware]) {
             [self operationFailedBlockWithMsg:@"Read firmware error" block:failedBlock];
             return ;
@@ -113,6 +117,19 @@
     [MKMTInterface mt_readHardwareWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.hardware = returnData[@"result"][@"hardware"];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readVoltage {
+    __block BOOL success = NO;
+    [MKMTInterface mt_readBatteryVoltageWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.voltage = [NSString stringWithFormat:@"%ld",(long)[returnData[@"result"][@"voltage"] integerValue]];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
