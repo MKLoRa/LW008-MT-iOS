@@ -22,9 +22,15 @@
 #import "MKMTInterface.h"
 #import "MKMTInterface+MKMTConfig.h"
 
-#import "MKMTTimingModeController.h"
-#import "MKMTPeriodicModeController.h"
-#import "MKMTMotionModeController.h"
+#import "MKLoRaTimingModeController.h"
+
+#import "MKMTTimingModeModel.h"
+#import "MKLoRaPeriodicModeController.h"
+
+#import "MKMTPeriodicModeModel.h"
+#import "MKLoRaMotionModeController.h"
+
+#import "MKMTMotionModeModel.h"
 
 @interface MKMTDeviceModeController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -63,19 +69,22 @@ MKTextButtonCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && indexPath.row == 0) {
         //MKMTTimingModeController
-        MKMTTimingModeController *vc = [[MKMTTimingModeController alloc] init];
+        MKLoRaTimingModeController *vc = [[MKLoRaTimingModeController alloc] init];
+        vc.protocol = [[MKMTTimingModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Periodic Mode
-        MKMTPeriodicModeController *vc = [[MKMTPeriodicModeController alloc] init];
+        MKLoRaPeriodicModeController *vc = [[MKLoRaPeriodicModeController alloc] init];
+        vc.protocol = [[MKMTPeriodicModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Motion Mode
-        MKMTMotionModeController *vc = [[MKMTMotionModeController alloc] init];
+        MKLoRaMotionModeController *vc = [[MKLoRaMotionModeController alloc] init];
+        vc.protocol = [[MKMTMotionModeModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
