@@ -15,7 +15,8 @@
 #import "MKMTUpdateController.h"
 #import "MKMTSelftestController.h"
 #import "MKMTSelftestNewController.h"
-#import "MKMTDebuggerController.h"
+#import "MKLoRaDebuggerController.h"
+#import "MKMTDebuggerModel.h"
 #import "MKMTBatteryConsumptionController.h"
 
 @interface MKMTDeviceInfoController ()<UITableViewDelegate>
@@ -51,8 +52,10 @@
     }
     if (indexPath.section == 6 && indexPath.row == 0) {
         //Debugger Mode
-        MKMTDebuggerController *vc = [[MKMTDebuggerController alloc] init];
-        vc.macAddress = self.protocol.macAddress;
+        MKLoRaDebuggerController *vc = [[MKLoRaDebuggerController alloc] init];
+        MKMTDebuggerModel *debuggerModel = [[MKMTDebuggerModel alloc] init];
+        debuggerModel.macAddress = self.protocol.macAddress;
+        vc.protocol = debuggerModel;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
