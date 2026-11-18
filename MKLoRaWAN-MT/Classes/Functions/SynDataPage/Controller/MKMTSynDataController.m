@@ -24,7 +24,7 @@
 
 #import "MKBLEBaseSDKAdopter.h"
 
-#import "MKMTDatabaseManager.h"
+#import "MKLoRaSyncDatabaseManager.h"
 
 #import "MKMTInterface.h"
 #import "MKMTInterface+MKMTConfig.h"
@@ -277,7 +277,7 @@ mk_mt_storageDataDelegate>
 #pragma mark - 数据库
 - (void)readDataFromLocal {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKMTDatabaseManager readDataListWithSucBlock:^(NSArray<NSDictionary *> * _Nonnull dataList) {
+    [MKLoRaSyncDatabaseManager readDataListWithDatabaseName:@"LoRaWANMTDB" tableName:@"LoRaWANMTTable" sucBlock:^(NSArray<NSDictionary *> * _Nonnull dataList) {
         [[MKHudManager share] hide];
         [self.dataList addObjectsFromArray:dataList];
         [self processStatus];
@@ -425,14 +425,14 @@ mk_mt_storageDataDelegate>
 }
 
 - (void)saveDataToLocal {
-    [MKMTDatabaseManager clearDataTable];
+    [MKLoRaSyncDatabaseManager clearDataTableWithDatabaseName:@"LoRaWANMTDB" tableName:@"LoRaWANMTTable"];
     [[NSUserDefaults standardUserDefaults] setValue:SafeStr(self.totalSum) forKey:@"mt_recordDataTotalSumKey"];
     if (self.dataList.count == 0) {
         [[MKHudManager share] hide];
         [super leftButtonMethod];
         return;
     }
-    [MKMTDatabaseManager insertDataList:self.dataList sucBlock:^{
+    [MKLoRaSyncDatabaseManager insertDataList:self.dataList databaseName:@"LoRaWANMTDB" tableName:@"LoRaWANMTTable" sucBlock:^{
         [[MKHudManager share] hide];
         [super leftButtonMethod];
     } failedBlock:^(NSError * _Nonnull error) {
