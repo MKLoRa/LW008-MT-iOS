@@ -336,7 +336,7 @@ MKMTSelftestVoltageThresholdCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Selftest Interface";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MT", @"MKMTSelftestNewController", @"mt_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MT", @"MKMTSelftestNewController", @"mt_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
