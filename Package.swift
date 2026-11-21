@@ -50,8 +50,6 @@ let package = Package(
                 .headerSearchPath("Classes/Target"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Controller"),
                 .headerSearchPath("Classes/Functions/ActiveStatePage/Model"),
-                .headerSearchPath("Classes/Functions/AuxiliaryPage/Controller"),
-                .headerSearchPath("Classes/Functions/AuxiliaryPage/Model"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/Controller"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/Model"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/View"),
