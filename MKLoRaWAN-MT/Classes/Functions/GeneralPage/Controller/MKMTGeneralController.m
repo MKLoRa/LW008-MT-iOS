@@ -28,12 +28,20 @@
 #import "MKMTGeneralPageModel.h"
 
 #import "MKMTDeviceModeController.h"
-#import "MKMTAuxiliaryController.h"
+#import "MKLoRaAuxiliaryController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKLoRaBleSettingsController.h"
 
 #import "MKMTAxisSettingDataModel.h"
 #import "MKMTBleSettingsModel.h"
+
+#import "MKLoRaDownlinkController.h"
+#import "MKMTDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+#import "MKMTVibrationDataModel.h"
+#import "MKLoRaManDownController.h"
+#import "MKMTManDownDataModel.h"
+#import "MKMTActiveStateController.h"
 
 @interface MKMTGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -113,7 +121,28 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Auxiliary Operation
-        MKMTAuxiliaryController *vc = [[MKMTAuxiliaryController alloc] init];
+        NSArray *rows = @[
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Downlink For Position" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+                vc.protocol = [[MKMTDownlinkModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Shock Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+                vc.protocol = [[MKMTVibrationDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"ManDown Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+                vc.protocol = [[MKMTManDownDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Active State Count" tapHandler:^(UIViewController *fromViewController) {
+                MKMTActiveStateController *vc = [[MKMTActiveStateController alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+        ];
+        MKLoRaAuxiliaryController *vc = [[MKLoRaAuxiliaryController alloc] initWithRows:rows];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -328,7 +357,7 @@ mk_textSwitchCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"General Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MT", @"MKMTGeneralController", @"mt_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MT", @"MKMTGeneralController", @"mt_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
