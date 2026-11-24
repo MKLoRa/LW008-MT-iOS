@@ -28,6 +28,7 @@
 
 @interface MKMTSelftestNewController ()<UITableViewDelegate,
 UITableViewDataSource,
+MKTextFieldCellDelegate,
 MKMTSelftestVoltageThresholdCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;

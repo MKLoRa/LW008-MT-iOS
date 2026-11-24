@@ -18,6 +18,16 @@ NS_ASSUME_NONNULL_BEGIN
 /// 导航栏标题
 @property (nonatomic, copy) NSString *pageTitle;
 
+@property (nonatomic, copy) NSString *timeout;
+
+@property (nonatomic, copy) NSString *number;
+
+@property (nonatomic, assign) NSInteger priority;
+
+@property (nonatomic, assign) NSInteger rssi;
+
+@property (nonatomic, assign) NSInteger relationship;
+
 /// 保存按钮图标名（不带 .png）
 
 @end

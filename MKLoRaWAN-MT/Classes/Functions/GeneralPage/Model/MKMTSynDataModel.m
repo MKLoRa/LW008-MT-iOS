@@ -56,7 +56,7 @@
 }
 
 - (void)keepAlive {
-    [MKMTInterface mt_readThreeAxisWakeupConditionsWithSucBlock:nil failedBlock:nil];
+    [MKMTInterface mt_readThreeAxisWakeupConditionsWithSucBlock:^(id  _Nonnull returnData) {} failedBlock:^(NSError * _Nonnull error) {}];
 }
 
 - (NSDictionary *)parseSynDataSummary:(NSString *)content {

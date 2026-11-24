@@ -17,7 +17,8 @@
 #import "MKFilterByAdvNameController.h"
 #import "MKMTFilterByMacModel.h"
 #import "MKMTFilterByAdvNameModel.h"
-#import "MKMTFilterByRawDataController.h"
+#import "MKFilterByRawDataController.h"
+#import "MKMTFilterByRawDataModel.h"
 
 @interface MKMTBleFixDataModel ()
 
@@ -90,7 +91,7 @@
     MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
     MKMTFilterByMacModel *model = [[MKMTFilterByMacModel alloc] init];
     model.pageTitle = @"Filter by MAC";
-    vc.protocol = model;
+    vc.protocol = (id<MKFilterByMacProtocol>)model;
     [nav pushViewController:vc animated:YES];
 }
 
@@ -98,12 +99,12 @@
     MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
     MKMTFilterByAdvNameModel *model = [[MKMTFilterByAdvNameModel alloc] init];
     model.pageTitle = @"Filter by ADV Name";
-    vc.protocol = model;
+    vc.protocol = (id<MKFilterByAdvNameProtocol>)model;
     [nav pushViewController:vc animated:YES];
 }
 
 - (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
-    MKMTFilterByRawDataController *vc = [[MKMTFilterByRawDataController alloc] init];
+    MKFilterByRawDataController *vc = [[MKFilterByRawDataController alloc] initWithProtocol:[[MKMTFilterByRawDataModel alloc] init]];
     [nav pushViewController:vc animated:YES];
 }
 

@@ -41,6 +41,8 @@
 
 #pragma mark - MKFilterByRawDataProtocol
 
+@synthesize pageTitle = _pageTitle;
+
 - (NSString *)pageTitle {
     return @"Filter by Raw Data";
 }
@@ -60,7 +62,7 @@
             MKMTFilterByBeaconModel *model = [[MKMTFilterByBeaconModel alloc] init];
             model.pageType = mk_filterByBeaconPageType_beacon;
             model.pageTitle = @"iBeacon Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBeaconProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -68,7 +70,7 @@
             MKFilterByUIDController *vc = [[MKFilterByUIDController alloc] init];
             MKMTFilterByUIDModel *model = [[MKMTFilterByUIDModel alloc] init];
             model.pageTitle = @"Eddystone-UID Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByUIDProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -76,7 +78,7 @@
             MKFilterByURLController *vc = [[MKFilterByURLController alloc] init];
             MKMTFilterByURLModel *model = [[MKMTFilterByURLModel alloc] init];
             model.pageTitle = @"Eddystone-URL Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByURLProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -84,7 +86,7 @@
             MKFilterByTLMController *vc = [[MKFilterByTLMController alloc] init];
             MKMTFilterByTLMModel *model = [[MKMTFilterByTLMModel alloc] init];
             model.pageTitle = @"Eddystone-TLM Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByTLMProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -93,7 +95,7 @@
             MKMTFilterByBeaconModel *model = [[MKMTFilterByBeaconModel alloc] init];
             model.pageType = mk_filterByBeaconPageType_bxpBeacon;
             model.pageTitle = @"BXP-iBeacon Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBeaconProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -101,7 +103,7 @@
             MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
             MKMTFilterByBXPButtonModel *model = [[MKMTFilterByBXPButtonModel alloc] init];
             model.pageTitle = @"BXP-Button Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBXPButtonProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -109,7 +111,7 @@
             MKFilterByBXPTagController *vc = [[MKFilterByBXPTagController alloc] init];
             MKMTFilterByBXPTagModel *model = [[MKMTFilterByBXPTagModel alloc] init];
             model.pageTitle = @"BXP-T&S";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByBXPTagProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
@@ -117,7 +119,7 @@
             MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
             MKMTFilterByOtherModel *model = [[MKMTFilterByOtherModel alloc] init];
             model.pageTitle = @"Other Type Filter";
-            vc.protocol = model;
+            vc.protocol = (id<MKFilterByOtherProtocol>)model;
             [navController pushViewController:vc animated:YES];
             return;
         }
